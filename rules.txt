@@ -1,0 +1,107 @@
+Software Organization Administration Rules
+1.  Employees must check in before 9:00 AM.
+2.  All code must go through code review before merging.
+3.  Production deployment requires approval from DevOps.
+4.  Confidential data must not be shared outside the organization.
+5.  All employees must use two-factor authentication.
+6.  Leave requests must be submitted 3 days in advance.
+7.  Employees must maintain professional communication at all times.
+8.  Respectful behavior toward colleagues is mandatory.
+9.  Discrimination or harassment of any kind is strictly prohibited.
+10. Employees must attend mandatory company meetings.
+11. Company property must be handled responsibly.
+12. Dress code must follow company guidelines (if applicable).
+13. Personal conflicts must be reported to HR if unresolved.
+14. Work hours must be logged accurately.
+15. Remote employees must remain reachable during working hours.
+16. Overtime requires prior approval from management.
+17. Employees must update their task status daily.
+18. Company communication tools must be used for official discussions.
+19. Unauthorized software installation is prohibited.
+20. Work-related documents must be stored in designated systems.
+21. All code must follow the company coding standards.
+22. Each feature must have a documented requirement.
+23. Unit tests are required for all new code.
+24. Critical bugs must be fixed before new features are developed.
+25. Code must not be pushed directly to the main branch.
+26. Commit messages must follow the agreed naming convention.
+27. Pull requests must include clear descriptions.
+28. Code duplication must be avoided.
+29. All APIs must be properly documented.
+30. Deprecated code must be removed after approval.
+31. Code must pass automated CI checks before review.
+32. Sensitive information must not be hardcoded.
+33. Version numbers must follow semantic versioning.
+34. All database changes must include migration scripts.
+35. Branch naming must follow company guidelines.
+36. Every release must include release notes.
+37. Performance impact must be reviewed before merging.
+38. Logging must follow structured logging practices.
+39. Feature flags must be used for experimental features.
+40. Peer reviews must focus on quality, readability, and security.
+41. Passwords must comply with company security standards.
+42. Access to production systems must be limited.
+43. Security incidents must be reported immediately.
+44. Company devices must use encryption.
+45. VPN must be used when accessing internal systems remotely.
+46. Multi-factor authentication must be enabled for all critical systems.
+47. Regular security audits must be conducted.
+48. Backup data must be tested periodically.
+49. Access rights must be reviewed quarterly.
+50. Employees must complete annual security training.
+51. All projects must have a defined project manager.
+52. Deadlines must be documented and agreed upon.
+53. Risk assessments must be performed at project start.
+54. Sprint planning meetings must be conducted regularly.
+55. Retrospectives must be held after each sprint.
+56. Stakeholder updates must be shared weekly.
+57. Project documentation must be stored centrally.
+58. Scope changes must be approved formally.
+59. Resource allocation must be reviewed monthly.
+60. Dependencies must be identified early.
+61. Customer data privacy must comply with regulations.
+62. Service-level agreements must be clearly defined.
+63. Incident response procedures must be documented.
+64. Downtime must be communicated promptly.
+65. Monitoring systems must be active 24/7.
+66. Alerts must be configured for critical failures.
+67. System performance must be reviewed regularly.
+68. Disaster recovery plans must be maintained.
+69. Data retention policies must be followed.
+70. All third-party integrations must be reviewed for security.
+71. New hires must complete onboarding training.
+72. Mentorship must be provided for junior employees.
+73. Performance reviews must be conducted annually.
+74. Employees must set quarterly goals.
+75. Knowledge sharing sessions must be encouraged.
+76. Technical documentation must be kept up to date.
+77. Internal tools must be documented properly.
+78. Cross-team collaboration must be promoted.
+79. Employees must follow ethical coding practices.
+80. Feedback must be constructive and professional.
+81. Budget approvals are required for new tools or software.
+82. Procurement must follow company procedures.
+83. Expenses must be submitted with receipts.
+84. Financial records must be accurate.
+85. Vendor contracts must be reviewed legally.
+86. Licenses must be tracked and renewed on time.
+87. Open-source usage must comply with licensing terms.
+88. Asset inventory must be maintained.
+89. Hardware upgrades must be approved.
+90. Subscription services must be reviewed annually.
+91. Meetings must have an agenda.
+92. Meeting notes must be recorded.
+93. Action items must be assigned clearly.
+94. Email communication must be professional.
+95. Internal announcements must be clear and concise.
+96. Conflict of interest must be disclosed.
+97. Employees must avoid sharing rumors.
+98. Crisis communication plans must be prepared.
+99. Innovation and improvement suggestions are encouraged.
+100. Employees must protect the company’s reputation.
+101. Continuous improvement must be part of the company culture.
+102. Ethical standards must be upheld at all times.
+103. Team achievements must be recognized.
+104. Environmental sustainability practices should be encouraged.
+105. Work-life balance must be respected.
+106. All employees must comply with company policies at all times.

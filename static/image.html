@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Image Generator</title>
+</head>
+
+<body>
+
+<h2>Stable Diffusion Image Generator</h2>
+
+<input id="prompt" placeholder="Write prompt..." size="50">
+<button onclick="generateImage()">Generate</button>
+
+<br><br>
+
+<img id="result" width="512"/>
+
+<script>
+
+async function generateImage(){
+
+    const prompt = document.getElementById("prompt").value;
+
+    const response = await fetch("/generate-image",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            prompt:prompt
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").src =
+        "data:image/png;base64," + data.image;
+}
+
+</script>
+
+</body>
+
+</html>

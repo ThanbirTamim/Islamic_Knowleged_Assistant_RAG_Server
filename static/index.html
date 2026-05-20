@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic RAG Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #1e293b;
+}
+
+.main-card {
+    width: 95%;
+    max-width: 1000px;
+    height: 92vh;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header h2 {
+    margin: 0;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+textarea {
+    resize: none;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    transition: 0.2s;
+}
+
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+
+button {
+    margin-top: 10px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.response-container {
+    flex: 1;
+    margin-top: 18px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8fafc;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    font-size: 15px;
+    direction: ltr; /* default */
+}
+
+/* When Arabic detected */
+.response-container[dir="rtl"] {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+}
+
+.response-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.response-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 6px;
+}
+
+.loading {
+    display: none;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+
+.spinner {
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #2563eb;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@media(max-width: 600px) {
+    .main-card {
+        height: 100vh;
+        border-radius: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+    <div class="header">
+        <h2>📖 Islamic Knowledge Assistant</h2>
+        <p>Qur'an & Hadith Based Answers (Offline RAG)</p>
+    </div>
+
+    <textarea id="question" rows="3"
+        placeholder="Ask your question in English..."></textarea>
+
+    <button id="askBtn" onclick="askQuestion()">Ask Question</button>
+
+    <div class="loading" id="loading">
+        <span class="spinner"></span> Generating answer...
+    </div>
+
+    <div class="response-container" id="response"></div>
+
+</div>
+
+<script>
+
+function containsArabic(text) {
+    return /[\u0600-\u06FF]/.test(text);
+}
+
+async function askQuestion() {
+
+    const question = document.getElementById("question").value.trim();
+    const responseBox = document.getElementById("response");
+    const loading = document.getElementById("loading");
+    const askBtn = document.getElementById("askBtn");
+
+    if (!question) {
+        alert("Please enter a question.");
+        return;
+    }
+
+    responseBox.innerHTML = "";
+    loading.style.display = "block";
+    askBtn.disabled = true;
+
+    try {
+
+        const res = await fetch("/query", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: question })
+        });
+
+        const data = await res.json();
+        let answer = data.answer || "";
+
+        loading.style.display = "none";
+        askBtn.disabled = false;
+
+        // Auto-detect direction
+        if (containsArabic(answer)) {
+            responseBox.setAttribute("dir", "rtl");
+        } else {
+            responseBox.setAttribute("dir", "ltr");
+        }
+
+        // Safe rendering (prevents layout breaking)
+        responseBox.textContent = answer;
+
+        responseBox.scrollTop = 0;
+
+    } catch (error) {
+        loading.style.display = "none";
+        askBtn.disabled = false;
+        responseBox.textContent = "❌ Error connecting to server.";
+    }
+}
+
+</script>
+
+</body>
+</html>
